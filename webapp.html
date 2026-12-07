@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Treadmill Racers | Tyler Russon</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Open+Sans:wght@400;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .race-page {
+            background: #f4f6f6;
+            color: #212529;
+        }
+
+        header.masthead.race-header {
+            background-image: url("assets/img/CarGame.jpg");
+            background-position: center top;
+            background-color: #212529;
+        }
+
+        .race-nav {
+            position: absolute;
+            z-index: 1;
+            inset: 0 clamp(0.75rem, 5vw, 6.25rem) auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ffffff30;
+            color: white;
+            font: 700 clamp(0.75rem, 2.6vw, 1rem) "Open Sans", sans-serif;
+            white-space: nowrap;
+        }
+
+        .race-nav-links {
+            display: flex;
+            gap: clamp(0.55rem, 2.5vw, 1.5rem);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .race-nav a { color: inherit; }
+        .race-nav a:hover { text-decoration: underline; }
+
+        header.masthead.race-header .site-heading h1 {
+            font-size: clamp(1.9rem, 8vw, 3rem);
+            line-height: 3.6rem;
+        }
+
+        header.masthead.race-header .site-heading .subheading {
+            font-size: clamp(1.125rem, 5.5vw, 1.5rem);
+            line-height: 1.65rem;
+        }
+
+        @media (min-width: 992px) {
+            header.masthead.race-header .site-heading h1 {
+                font-size: clamp(3.75rem, 6vw, 5rem);
+                line-height: 6rem;
+            }
+        }
+
+        .race-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+            gap: 1.25rem;
+            align-items: start;
+            max-width: 72rem;
+            margin: 0 auto 2rem;
+            padding: 0 1rem;
+        }
+
+        .race-card {
+            min-width: 0;
+            padding: clamp(1rem, 3vw, 1.75rem);
+            border: 1px solid #dce3e5;
+            border-radius: 0.75rem;
+            background: white;
+            box-shadow: 0 8px 24px #2125290a;
+        }
+
+        .race-card h2 {
+            margin: 0;
+            font-size: 1.35rem;
+        }
+
+        .track-heading,
+        .race-controls,
+        .winner-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .track-heading {
+            justify-content: space-between;
+            margin-bottom: 0.9rem;
+        }
+
+        #track-count,
+        #car-count {
+            color: #52616a;
+            font: 700 0.8rem "Open Sans", sans-serif;
+        }
+
+        .track {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            aspect-ratio: 1.53;
+            border: 5px solid #18232b;
+            border-radius: 0.65rem;
+            background: radial-gradient(ellipse at 50% 14%, #3b4e61, #18232b 68%);
+        }
+
+        .belt {
+            position: absolute;
+            inset: 24% 3% 12%;
+            clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+            background: #80909d;
+        }
+
+        .belt::before {
+            position: absolute;
+            inset: 6% 4% 8%;
+            clip-path: polygon(21% 0, 79% 0, 100% 100%, 0 100%);
+            background:
+                linear-gradient(180deg, #15212b59, transparent),
+                repeating-linear-gradient(0deg, #293641 0 11px, #43515d 11px 13px);
+            content: "";
+        }
+
+        .belt::after {
+            position: absolute;
+            inset: auto 0 0;
+            height: 9%;
+            background: linear-gradient(#546673, #28343e);
+            content: "";
+        }
+
+        .running .belt::before {
+            animation: belt 0.24s linear infinite;
+        }
+
+        #track-cars {
+            position: absolute;
+            inset: 0;
+        }
+
+        .car-position {
+            position: absolute;
+        }
+
+        .racer-name {
+            display: block;
+            overflow: hidden;
+            padding: 0 0.15rem;
+            border-radius: 0.2rem;
+            background: #15212be8;
+            color: white;
+            font: 700 clamp(0.48rem, 1.2vw, 0.75rem) "Open Sans", sans-serif;
+            text-align: center;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .car-position.launched {
+            animation: launch 0.55s ease-out both;
+        }
+
+        .race-burst {
+            position: absolute;
+            z-index: 90;
+            top: 19%;
+            width: 12%;
+            aspect-ratio: 1;
+            background: radial-gradient(circle, #fff6c4 0 18%, #ffbc47 30%, #f15b32 52%, transparent 72%);
+            clip-path: polygon(50% 0, 61% 30%, 91% 12%, 82% 42%, 100% 61%, 72% 65%, 79% 97%, 53% 77%, 31% 100%, 30% 72%, 0 70%, 23% 51%, 5% 26%, 38% 33%);
+            animation: burst 0.6s ease-out both;
+        }
+        .toy-car {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 2.2;
+        }
+
+        .car-body, .car-cabin, .car-stripe, .car-light {
+            position: absolute;
+            display: block;
+        }
+
+        .car-body {
+            inset: 14% 0;
+            border: 1px solid #ffffff55;
+            border-radius: 24% 34% 34% 24%;
+            background: linear-gradient(#ffffff36, transparent 44%, #0005), var(--car-color);
+            box-shadow: 0 4px 5px #0006;
+        }
+
+        .car-body::before,
+        .car-body::after {
+            position: absolute;
+            right: 13%;
+            left: 12%;
+            height: 20%;
+            background: linear-gradient(90deg, #111921 0 24%, transparent 24% 76%, #111921 76%);
+            content: "";
+        }
+
+        .car-body::before { top: -14%; }
+        .car-body::after { bottom: -14%; }
+
+        .car-cabin {
+            inset: 24% 35% 24% 29%;
+            border: 2px solid #a9c6d180;
+            border-radius: 25%;
+            background: linear-gradient(115deg, #162b39 45%, #43647a 47% 68%, #162b39 70%);
+        }
+
+        .car-stripe {
+            inset: 45% 9% 45% 69%;
+            background: #fff9;
+        }
+
+        .car-light {
+            inset: 28% 5% 28% 88%;
+            border-top: 2px solid #fff4bb;
+            border-bottom: 2px solid #fff4bb;
+        }
+
+        .race-controls { margin-top: 1rem; }
+
+        .race-controls p,
+        .reset-help {
+            margin: 0;
+            color: #495057;
+            font-size: 0.9rem;
+            overflow-wrap: anywhere;
+        }
+
+        #lineup-editor legend {
+            margin: 0.75rem 0 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        #car-rows {
+            display: grid;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .car-editor-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(5.7rem, 1fr) auto;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        .car-editor-row .form-control,
+        .car-editor-row .form-select {
+            min-width: 0;
+            font-size: 0.85rem;
+        }
+
+        .car-editor-row .paint-custom {
+            grid-column: 2;
+            width: 100%;
+            min-height: 2rem;
+        }
+
+        .race-card form .discard-car {
+            margin: 0;
+            padding: 0.25rem 0.5rem;
+        }
+
+        #add {
+            margin-bottom: 0.85rem;
+        }
+        .race-card form .btn { margin-bottom: 0.45rem; }
+        .reset-help { margin-top: 0.5rem; }
+
+        .race-page .btn {
+            border-radius: 0.35rem;
+            padding: 0.65rem 0.85rem;
+        }
+
+        #winner-dialog {
+            width: min(26rem, calc(100% - 2rem));
+            padding: 1.5rem;
+            border: 1px solid #dce3e5;
+            border-radius: 0.8rem;
+            color: #212529;
+            text-align: center;
+            box-shadow: 0 18px 50px #1119;
+        }
+
+        #winner-dialog::backdrop { background: #121a24b8; }
+
+        .winner-car {
+            display: grid;
+            place-items: center;
+            margin: 1rem 0;
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            background: #22323e;
+        }
+
+        .winner-car .toy-car { width: 65%; }
+
+        #winner-name {
+            margin: 0 0 1rem;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .winner-actions { justify-content: center; }
+
+        @keyframes belt {
+            to { background-position: 0 0, 0 -13px; }
+        }
+
+        @keyframes launch {
+            40% { opacity: 1; }
+            to { opacity: 0; translate: 12% -180%; rotate: 220deg; scale: 0.45; }
+        }
+
+        @keyframes burst {
+            from { opacity: 0.95; transform: translate(-50%, -50%) scale(0.3); }
+            to { opacity: 0; transform: translate(-50%, -50%) scale(1.7) rotate(24deg); }
+        }
+        @media (max-width: 767px) {
+            .race-layout { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .running .belt::before { animation: none; }
+            .car-position.launched { animation: none; visibility: hidden; }
+        }
+
+        .car-position .racer-name {
+            position: absolute;
+            top: 113%;
+            left: -14%;
+            width: 128%;
+        }
+    </style>
+    <script src="js/race.js" defer></script>
+</head>
+<body class="race-page">
+    <header class="masthead race-header">
+        <nav class="race-nav" aria-label="Main navigation">
+            <span>Tyler Russon</span>
+            <ul class="race-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="fromscratch.html">From Scratch</a></li>
+                <li><a href="webapp.html" aria-current="page">Web App</a></li>
+            </ul>
+        </nav>
+        <div class="container position-relative px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-12">
+                    <div class="site-heading">
+                        <h1>Treadmill Racers</h1>
+                        <span class="subheading">Last car on the belt wins.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="race-layout">
+        <section class="race-card" aria-labelledby="track-heading">
+            <div class="track-heading">
+                <h2 id="track-heading">The treadmill</h2>
+                <span id="track-count"></span>
+            </div>
+            <div id="track" class="track" role="img" aria-label="Front view of the treadmill"><div class="belt"></div><div id="track-cars"></div></div>
+            <div class="race-controls">
+                <button id="play" class="btn btn-primary" type="button">Play race</button>
+                <p id="race-status" role="status" aria-atomic="true">Ready to race.</p>
+            </div>
+        </section>
+
+        <section class="race-card" aria-labelledby="cars-heading">
+            <h2 id="cars-heading">Your cars <span id="car-count"></span></h2>
+            <form id="cars-form">
+                <fieldset id="lineup-editor"><legend>Car name and paint color</legend><div id="car-rows"></div><button id="add" class="btn btn-outline-primary" type="button">Add car</button></fieldset>
+                <button id="apply" class="btn btn-primary" type="submit">Apply cars</button>
+                <button id="reset" class="btn btn-outline-secondary" type="button">Reset race</button>
+            </form>
+            <p class="reset-help">Reset restores all cars from your last applied lineup.</p>
+        </section>
+    </main>
+
+    <dialog id="winner-dialog" aria-labelledby="winner-heading" aria-describedby="winner-name">
+        <h2 id="winner-heading">Winner</h2>
+        <div id="winner-car" class="winner-car" aria-hidden="true"></div>
+        <p id="winner-name"></p>
+        <div class="winner-actions">
+            <button id="keep" class="btn btn-outline-secondary" type="button" autofocus>Keep car</button>
+            <button id="remove" class="btn btn-primary" type="button">Remove for next race</button>
+        </div>
+    </dialog>
+
+    <template id="toy-car">
+        <span class="toy-car" aria-hidden="true">
+            <span class="car-body"></span>
+            <span class="car-cabin"></span>
+            <span class="car-stripe"></span>
+            <span class="car-light"></span>
+        </span>
+    </template>
+</body>
+</html>
+

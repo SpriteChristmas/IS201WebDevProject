@@ -1,0 +1,258 @@
+body:not(.race-page) {
+    background-color: #008B47;
+    background-image: url("../assets/img/SpriteBackground.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin: 0;
+    color: #252d26;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+.lebron-image {
+    max-width: 100%;
+    height: auto;
+    clip-path: ellipse(49% 49.3% at 49.9% 50.2%);
+}
+
+.sprite-video {
+    display: block;
+    width: min(100%, 560px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-top: 1rem;
+    border: 0;
+}
+
+.sprite-sales { color: #27151b; }
+
+.sales-comparison {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    gap: 1rem;
+}
+
+.sales-comparison section {
+    min-width: 0;
+    padding: 0.6rem;
+    border: 1px solid #e5ccd1;
+    border-radius: 0.5rem;
+}
+
+.sales-comparison h3,
+.sales-comparison p {
+    margin: 0.25rem 0 0.75rem;
+}
+
+.sales-map {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1px, 0.35vw, 4px);
+}
+
+.sales-tile {
+    min-width: 0;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 0.2rem;
+    background: color-mix(in srgb, #810b35 var(--sales-intensity), #fce4ea);
+    font: 700 clamp(0.55rem, 1.7vw, 0.8rem) system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.sales-tile:hover,
+.sales-tile:focus-visible,
+.sales-tile[aria-pressed="true"] {
+    outline: 2px solid #27151b;
+    z-index: 1;
+}
+
+.sales-scale {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+}
+
+.sales-gradient {
+    width: min(12rem, 30%);
+    height: 0.65rem;
+    background: linear-gradient(90deg, #fce4ea, #810b35);
+}
+
+#download-sales {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid #810b35;
+    border-radius: 0.35rem;
+    background: #fff;
+    color: #810b35;
+    cursor: pointer;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+a {
+    color: #791436;
+    text-underline-offset: 0.18em;
+}
+
+[id] {
+    scroll-margin-top: 1rem;
+}
+
+.sprite-shell {
+    width: min(72rem, calc(100% - 2rem));
+    margin: 1.25rem auto;
+}
+
+.sprite-nav,
+.sprite-nav-links,
+.sprite-section-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.15rem;
+}
+
+.sprite-nav,
+.sprite-footer {
+    padding: 0.85rem 1.25rem;
+    border-radius: 0.85rem;
+    background: #06432b;
+    color: #fff;
+}
+
+.sprite-nav {
+    justify-content: space-between;
+    font-weight: 700;
+}
+
+.sprite-nav-links {
+    margin-left: auto;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.sprite-nav a,
+.sprite-footer a {
+    color: inherit;
+}
+
+.sprite-main {
+    display: grid;
+    gap: 1.2rem;
+    margin: 1.2rem 0;
+}
+
+.sprite-panel {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid #e6dacd;
+    border-radius: 1.2rem;
+    background: #fffdf7;
+    box-shadow: 0 12px 30px #12332128;
+}
+
+.sprite-panel h2 {
+    margin: 0;
+    color: #164b34;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+.sprite-hero,
+.sprite-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+.sprite-hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    background: linear-gradient(135deg, #fffdf7 45%, #f5eadf);
+}
+
+.sprite-hero h1 {
+    margin: 0;
+    color: #06432b;
+    font-family: Georgia, serif;
+    font-size: clamp(2.6rem, 7vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+}
+
+.sprite-hero-copy p {
+    max-width: 40ch;
+    margin: 1.15rem 0;
+}
+
+.sprite-hero-copy .sprite-lyrics {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.sprite-action {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    background: #8b153d;
+    color: #fff;
+    font-weight: 700;
+}
+
+.sprite-feature-grid ol > li + li {
+    margin-top: 0.7rem;
+}
+
+.sprite-footer {
+    text-align: center;
+}
+
+.lebron-image {
+    width: min(100%, 23rem);
+    justify-self: center;
+}
+
+.tableau-frame {
+    position: relative;
+    overflow: hidden;
+    box-sizing: content-box;
+    height: var(--tableau-height, 60vh);
+    border: 1px solid #e5ccd1;
+    border-radius: 0.55rem;
+    background: #fff;
+}
+
+.tableau-frame tableau-viz {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) scale(var(--tableau-scale, 1));
+    transform-origin: top center;
+}
+
+@media (max-width: 42rem) {
+    .sprite-hero,
+    .sprite-feature-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lebron-image {
+        width: min(100%, 18rem);
+    }
+}
+
+html {
+    zoom: 90%;
+}

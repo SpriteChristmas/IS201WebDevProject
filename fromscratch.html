@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprite Cranberry | Tyler Russon</title>
+        <link rel="stylesheet" href="css/fromscratch.css">
+        <script src="js/sprite-sales.js" defer></script>
+        <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+    </head>
+    <body>
+        <div class="sprite-shell">
+            <nav class="sprite-nav" aria-label="Main navigation">
+                <div class="sprite-section-links" role="group" aria-label="On this page">
+                    <a href="#ingredients">Ingredients</a>
+                    <a href="#sprite-video">Commercial</a>
+                    <a href="#sales-heading">Sales</a>
+                    <a href="#tableau-heading">Tableau</a>
+                </div>
+                <div class="sprite-nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="fromscratch.html" aria-current="page">From Scratch</a>
+                    <a href="webapp.html">Web App</a>
+                </div>
+            </nav>
+            <main class="sprite-main">
+                <header class="sprite-hero sprite-panel">
+                    <div class="sprite-hero-copy">
+                        <h1>Sprite Cranberry</h1>
+                        <p class="sprite-lyrics">
+                            It's the thirst, thirstiest time of the year (Ayy, yeah)<br>
+                            I have just one query (What's that?)<br>
+                            Want a Sprite Cranberry? (Uh-huh)<br>
+                            The answer is clear, it's the thirst, thirstiest time, of the year
+                        </p>
+                        <a id="watch-commercial" class="sprite-action" href="#sprite-video">Watch the iconic commercial</a>
+                    </div>
+                    <img class="lebron-image" src="assets/img/Lebron.jpg" alt="LeBron James drinking Sprite Cranberry">
+                </header>
+                <div class="sprite-feature-grid">
+                    <section class="sprite-panel" aria-labelledby="ingredients">
+                        <h2 id="ingredients">Ingredients</h2>
+                        <ol>
+                            <li>
+                                Healthy
+                                <ul>
+                                    <li>Carbonated water</li>
+                                    <li>Natural flavors (lemon-lime, cranberry, and other natural flavors)</li>
+                                    <li>Citric acid</li>
+                                </ul>
+                            </li>
+                            <li>
+                                Unhealthy
+                                <ul>
+                                    <li>High fructose corn syrup</li>
+                                    <li>Sodium citrate</li>
+                                    <li>Sodium benzoate</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </section>
+                    <section class="sprite-panel" aria-labelledby="commercial-heading">
+                        <h2 id="commercial-heading">The original commercial</h2>
+                        <iframe
+                            id="sprite-video"
+                            class="sprite-video"
+                            src="https://www.youtube.com/embed/p1EcayV3GTA"
+                            title="Sprite Cranberry YouTube video"
+                            width="560"
+                            height="315"
+                            loading="lazy"
+                            allow="autoplay"
+                            allowfullscreen>
+                        </iframe>
+                    </section>
+                </div>
+                <section class="sprite-panel sprite-sales" aria-labelledby="sales-heading">
+                    <h2 id="sales-heading">Sprite sales across the U.S.</h2>
+                    <p>Simulated monthly sales use 5 cases per 1,000 residents in the regular season and 4.3 times that during Sprite Cranberry season. Population comes from the <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-state-total.html">U.S. Census Bureau’s July 2025 estimates</a>.</p>
+                    <div class="sales-comparison">
+                        <section aria-labelledby="regular-heading">
+                            <h3 id="regular-heading">Regular season</h3>
+                            <p id="regular-total"></p>
+                            <div class="sales-map" id="regular-map" role="group" aria-labelledby="regular-heading"></div>
+                        </section>
+                        <section aria-labelledby="holiday-heading">
+                            <h3 id="holiday-heading">Sprite Cranberry season</h3>
+                            <p id="holiday-total"></p>
+                            <div class="sales-map" id="holiday-map" role="group" aria-labelledby="holiday-heading"></div>
+                        </section>
+                    </div>
+                    <p class="sales-scale"><span>Fewer cases</span><span class="sales-gradient" aria-hidden="true"></span><span>More cases</span></p>
+                    <p id="state-sales" role="status">Select a state to compare its monthly sales.</p>
+                    <button id="download-sales" type="button">Download CSV for Tableau</button>
+                </section>
+                <section class="sprite-panel" aria-labelledby="tableau-heading">
+                    <h2 id="tableau-heading">U.S. Coca-Cola Beverage Sales</h2>
+                    <p><a href="https://public.tableau.com/app/profile/samaye.muslimat/viz/CocaColaDatafor2022/SalesandProfitPerformancefor2022">Coke sales and profit performances for 2022</a></p>
+                    <div class="tableau-frame">
+                        <tableau-viz
+                            id="us-sales-viz"
+                            src="https://public.tableau.com/views/CocaColaDatafor2022/SalesandProfitPerformancefor2022"
+                            width="1440px"
+                            height="1050px"
+                            device="desktop"
+                            toolbar="hidden"
+                            hide-tabs>
+                        </tableau-viz>
+                    </div>
+                </section>
+            </main>
+            <footer class="sprite-footer"><a href="index.html">Back to the home screen</a></footer>
+        </div>
+        <script type="module">
+            import { TableauEventType } from 'https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+
+            const viz = document.querySelector('#us-sales-viz');
+            const frame = viz.parentElement;
+            const size = { width: 1440, height: 1050 };
+
+            function fitDashboard() {
+                const availableHeight = Math.max(1, window.innerHeight - 144);
+                const scale = Math.min(1, frame.clientWidth / size.width, availableHeight / size.height);
+                frame.style.setProperty('--tableau-scale', scale);
+                frame.style.setProperty('--tableau-height', Math.ceil(size.height * scale) + 'px');
+            }
+
+            viz.addEventListener(TableauEventType.FirstInteractive, () => {
+                const published = viz.workbook.activeSheet.size;
+                const dimensions = published?.minSize ?? published?.maxSize;
+                if (dimensions?.width > 0 && dimensions?.height > 0) {
+                    size.width = dimensions.width;
+                    size.height = dimensions.height;
+                    viz.width = size.width + 'px';
+                    viz.height = size.height + 'px';
+                }
+                fitDashboard();
+            }, { once: true });
+
+            new ResizeObserver(fitDashboard).observe(frame, { box: 'content-box' });
+            window.addEventListener('resize', fitDashboard);
+            fitDashboard();
+        </script>
+        <script>
+            const watchCommercial = document.querySelector('#watch-commercial');
+            const commercialPlayer = document.querySelector('#sprite-video');
+
+            watchCommercial.addEventListener('click', () => {
+                const videoUrl = new URL(commercialPlayer.src);
+                videoUrl.searchParams.set('autoplay', '1');
+                videoUrl.searchParams.set('mute', '1');
+                commercialPlayer.loading = 'eager';
+                commercialPlayer.src = videoUrl.href;
+            });
+        </script>
+    </body>
+</html>
